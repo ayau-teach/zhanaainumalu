@@ -1,0 +1,439 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Алмастыру шебері</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+/* Layout: navy hero with the 3-step method, then 5 game cards; each game is one focused play column. */
+:root{
+  --bg:#f2f0ea; --surface:#fffdf9; --surface2:#e7e4da; --ink:#12243f; --muted:#56637a; --line:#d3cfc2;
+  --navy:#12243f; --on-navy:#f4efe4; --navy-soft:#1d3558;
+  --gold:#f2b134; --on-gold:#12243f;
+  --good:#0d7a63; --good-bg:#d9f1ea; --bad:#b8372a; --bad-bg:#f9dfda; --focus:#2457d6;
+  --serif:'PT Serif',Georgia,'Times New Roman',serif;
+  --sans:'PT Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1627; --surface:#14263f; --surface2:#1c3253; --ink:#f1ece2; --muted:#a2b0c6; --line:#2a4163;
+    --navy:#08111f; --on-navy:#f4efe4; --navy-soft:#142a48;
+    --gold:#f5b83a; --on-gold:#12243f;
+    --good:#4ad6ae; --good-bg:#12392f; --bad:#ff8c78; --bad-bg:#3d1f1d; --focus:#8fb2ff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1627; --surface:#14263f; --surface2:#1c3253; --ink:#f1ece2; --muted:#a2b0c6; --line:#2a4163;
+  --navy:#08111f; --on-navy:#f4efe4; --navy-soft:#142a48;
+  --gold:#f5b83a; --on-gold:#12243f;
+  --good:#4ad6ae; --good-bg:#12392f; --bad:#ff8c78; --bad-bg:#3d1f1d; --focus:#8fb2ff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+sup{font-size:.62em;line-height:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:34px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+h1{font:700 clamp(30px,6vw,46px)/1.12 var(--serif);margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 22px;max-width:60ch;color:color-mix(in srgb,var(--on-navy) 82%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--navy-soft);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;min-width:0}
+.steps b{font:700 30px/1 var(--serif);color:var(--gold)}
+.steps span{font-size:15px;line-height:1.35}
+
+/* home */
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:26px 12px}
+.top h2{font:700 24px/1.2 var(--serif);margin:0}
+.total{color:var(--muted);font-size:15px}
+.total b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding-bottom:40px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;min-width:0;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.glyph{display:grid;place-items:center;width:64px;height:64px;border-radius:14px;background:var(--navy);color:var(--gold);font:700 24px/1 var(--serif)}
+.ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ct b{font:700 19px/1.2 var(--serif)}
+.ct span{font-size:15px;color:var(--muted);line-height:1.35}
+.st{grid-column:1 / -1;color:var(--gold);letter-spacing:.2em;font-size:20px;line-height:1;margin-top:-2px}
+.st i{font-style:normal;color:var(--line)}
+.st .on{color:var(--gold)}
+
+/* play */
+.play{padding-block:18px 48px}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.back{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700}
+.hud h3{font:700 18px/1.2 var(--serif);margin:0;flex:1;min-width:120px}
+.chip{background:var(--navy);color:var(--on-navy);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip.gold{background:var(--gold);color:var(--on-gold)}
+.bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .35s}
+.qcard{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:14px}
+.ctx{margin:0 0 6px;color:var(--muted);font-size:16px}
+.eq{font:700 clamp(22px,5.2vw,32px)/1.3 var(--serif);overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opts.lines{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:700 20px/1.3 var(--serif);min-width:0;transition:transform .12s,border-color .12s}
+.opt:not(:disabled):hover{border-color:var(--gold);transform:translateY(-1px)}
+.opt .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--surface2);font:700 14px/1 var(--sans)}
+.opt .t{min-width:0;overflow-wrap:anywhere}
+.lines .opt{font-weight:400;font-size:19px}
+.opt.ok{background:var(--good-bg);border-color:var(--good)}
+.opt.ok .k{background:var(--good);color:var(--surface)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad)}
+.opt.no .k{background:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--surface);border:2px solid var(--line)}
+.fb.good{border-color:var(--good);background:var(--good-bg)}
+.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb .fbh{font:700 18px/1.2 var(--serif);margin-bottom:4px}
+.fb.good .fbh{color:var(--good)} .fb.bad .fbh{color:var(--bad)}
+.fb p{margin:0 0 10px;font-size:17px}
+.next{background:var(--gold);color:var(--on-gold);border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.next:hover{filter:brightness(1.06)}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mi{min-height:58px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:700 19px/1.25 var(--serif);text-align:center;min-width:0;overflow-wrap:anywhere}
+.mi:not(.done):hover{border-color:var(--gold)}
+.mi.sel{border-color:var(--gold);background:var(--navy);color:var(--on-navy)}
+.mi.done{background:var(--good-bg);border-color:var(--good);cursor:default}
+.mi.done::after{content:" ✓";color:var(--good)}
+
+/* order */
+.seq{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;min-height:30px}
+.seq li{display:flex;gap:10px;align-items:center;background:var(--good-bg);border:2px solid var(--good);border-radius:12px;padding:8px 12px;font:400 18px/1.3 var(--serif);animation:pop .3s}
+.seq .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--on-gold);font:700 15px/1 var(--sans)}
+.pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.po{min-height:54px;text-align:left;background:var(--surface);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font:400 18px/1.3 var(--serif);min-width:0;overflow-wrap:anywhere}
+.po:not(:disabled):hover{border-color:var(--gold);border-style:solid}
+.po:disabled{visibility:hidden}
+
+/* result */
+.res{text-align:center;padding:30px 16px 20px;background:var(--surface);border:2px solid var(--line);border-radius:20px;margin-top:10px}
+.big{font-size:56px;letter-spacing:.12em;color:var(--gold);line-height:1;margin-bottom:8px}
+.big i{font-style:normal;color:var(--line)}
+.res h3{font:700 28px/1.2 var(--serif);margin:0 0 6px}
+.res p{margin:0 0 18px;color:var(--muted)}
+.facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn2{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:700}
+
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti span{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:480px){
+  .match{gap:8px}.mi{font-size:17px;padding:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div id="home" class="view">
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">Алгебра · теңдеулер</p>
+      <h1>Алмастыру шебері</h1>
+      <p class="lead">Күрделі теңдеуді бір өрнекті жаңа айнымалымен ауыстырып, оңай квадрат теңдеуге келтіріңіз. Бес ойынды өтіп, үш жұлдызға дейін жинаңыз.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Қайталанатын өрнекті тап</span></li>
+        <li><b>2</b><span>y деп белгілеп, квадрат теңдеуді шеш</span></li>
+        <li><b>3</b><span>y-тің мәндері бойынша x-ті тап</span></li>
+      </ol>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="top"><h2>Ойындар</h2><div class="total">Жұлдыз: <b id="totalStars">0 / 15</b></div></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</div>
+
+<div id="play" class="view" hidden>
+  <div class="wrap play">
+    <div class="hud">
+      <button class="back" id="back" type="button">← Мәзір</button>
+      <h3 id="hudTitle"></h3>
+      <span class="chip" id="hudStreak" hidden></span>
+      <span class="chip gold" id="hudPts">0 ұпай</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="stage"></div>
+  </div>
+</div>
+
+<div id="result" class="view" hidden>
+  <div class="wrap play">
+    <div class="res">
+      <div class="big" id="rStars"></div>
+      <h3 id="rTitle"></h3>
+      <p id="rText"></p>
+      <div class="facts"><span class="chip gold" id="rPts"></span><span class="chip" id="rOk"></span></div>
+      <div class="btns" id="rBtns"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var fmt=function(s){return String(s).replace(/\^(\d+)/g,'<sup>$1</sup>')};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+var KEY='almastyru-sheberi-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var best=load();
+
+var GAMES=[
+ {id:'g1',type:'mcq',glyph:'y =',title:'Қай айнымалы?',desc:'Теңдеуді жеңілдететін ауыстыруды тап.',
+  prompt:'Қандай айнымалы енгізсек, теңдеу квадрат теңдеуге келеді?',
+  qs:[
+   {eq:'(x^2+x+1)^2 − 3x^2 − 3x − 1 = 0',opts:['y = x^2+x+1','y = x^2','y = x+1','y = 3x'],a:0,why:'−3x²−3x−1 = −3(x²+x+1)+2, яғни x²+x+1 өрнегі қайталанады.'},
+   {eq:'16x(x+1)(x+2)(x+3) = 9',opts:['y = x^2+3x','y = x+3','y = x^2','y = 16x'],a:0,why:'x(x+3) пен (x+1)(x+2) көбейткіштерін жұптасақ, x²+3x және x²+3x+2 шығады. Ортақ өрнек — x²+3x.'},
+   {eq:'(x^2−3x)^2 − 5(x^2−3x) + 6 = 0',opts:['y = x−3','y = x^2','y = x^2−3x','y = 5x'],a:2,why:'Жақша ішіндегі x²−3x өрнегі екі рет кездеседі.'},
+   {eq:'x^4 − 5x^2 + 4 = 0',opts:['y = x−1','y = x^2','y = x^4','y = 4x'],a:1,why:'x⁴ = (x²)², сондықтан y = x² десек, y² − 5y + 4 = 0 шығады.'},
+   {eq:'(x+1)^4 − 5(x+1)^2 + 4 = 0',opts:['y = x+1','y = (x+1)^2','y = x^2','y = 4x'],a:1,why:'(x+1)⁴ = ((x+1)²)², сондықтан y = (x+1)² деп алу керек.'}
+  ]},
+ {id:'g2',type:'mcq',glyph:'√',title:'Түбірін тап',desc:'Ауыстырудан шыққан квадрат теңдеуді шеш.',
+  prompt:'Квадрат теңдеуді шешіп, y-тің мәндерін тап.',
+  qs:[
+   {ctx:'(x²+x+1)² − 3x² − 3x − 1 = 0 теңдеуінде y = x²+x+1 деп алғаннан кейін:',eq:'y^2 − 3y + 2 = 0',opts:['1; 2','−1; −2','1; −2','3; 2'],a:0,why:'Виет теоремасы: y₁+y₂ = 3, y₁·y₂ = 2. Демек y = 1 және y = 2.'},
+   {ctx:'16x(x+1)(x+2)(x+3) = 9 теңдеуінде y = x²+3x деп алғаннан кейін:',eq:'16y^2 + 32y − 9 = 0',opts:['1/4; −9/4','−1/4; 9/4','9/4; 1/4','−1/4; −9/4'],a:0,why:'D = 32² + 4·16·9 = 1600, √D = 40. y = (−32 ± 40)/32, яғни 1/4 және −9/4.'},
+   {ctx:'(x²−3x)² − 5(x²−3x) + 6 = 0 теңдеуінде y = x²−3x деп алғаннан кейін:',eq:'y^2 − 5y + 6 = 0',opts:['2; 3','−2; −3','1; 6','−1; 6'],a:0,why:'y₁+y₂ = 5, y₁·y₂ = 6, сондықтан y = 2 және y = 3.'},
+   {ctx:'(x²+2x)(x²+2x+1) = 12 теңдеуінде y = x²+2x деп алғаннан кейін:',eq:'y^2 + y − 12 = 0',opts:['3; −4','−3; 4','3; 4','−3; −4'],a:0,why:'y₁+y₂ = −1, y₁·y₂ = −12. Бұл сандар 3 және −4.'},
+   {ctx:'x⁴ − 5x² + 4 = 0 теңдеуінде y = x² деп алғаннан кейін:',eq:'y^2 − 5y + 4 = 0',opts:['1; 4','−1; −4','2; 2','1; −4'],a:0,why:'y₁+y₂ = 5, y₁·y₂ = 4, сондықтан y = 1 және y = 4.'}
+  ]},
+ {id:'g3',type:'match',glyph:'⇄',title:'Жұпты қос',desc:'y мәні мен x шешімдерін сәйкестендір.',
+  prompt:'Сол жақтағы теңдеуді оң жақтағы шешімімен жұптастыр. Алдымен біреуін, сосын жұбын бас.',
+  pairs:[
+   {id:1,l:'x^2+x+1 = 1',r:'x = 0; −1',why:'x²+x = 0 ⇒ x(x+1) = 0.'},
+   {id:2,l:'x^2+2x = 3',r:'x = 1; −3',why:'x²+2x−3 = 0 ⇒ (x−1)(x+3) = 0.'},
+   {id:3,l:'x^2+2x = −4',r:'Шешімі жоқ',why:'x²+2x+4 = 0, D = 4 − 16 < 0.'},
+   {id:4,l:'x^2−3x = −2',r:'x = 1; 2',why:'x²−3x+2 = 0 ⇒ (x−1)(x−2) = 0.'},
+   {id:5,l:'x^2+3x = −9/4',r:'x = −1,5',why:'x²+3x+9/4 = (x+1,5)² = 0.'}
+  ]},
+ {id:'g4',type:'lines',glyph:'!',title:'Қатені тап',desc:'Шешімнің қай жолында қате бар?',
+  prompt:'Шешімде бір жол қате. Соны таңда.',
+  qs:[
+   {eq:'x^4 − 5x^2 + 4 = 0',opts:['x^2 = y: y^2 − 5y + 4 = 0','D = 25 − 16 = 9, y = (5 ± 3)/2 ⇒ y = 4; y = 1','x^2 = 4 ⇒ x = 2','x^2 = 1 ⇒ x = ±1'],a:2,why:'x² = 4 теңдеуінің екі түбірі бар: x = ±2. Теріс түбір жоғалып кеткен.'},
+   {eq:'(x^2−3x)^2 − 5(x^2−3x) + 6 = 0',opts:['y = x^2−3x: y^2 − 5y + 6 = 0','y = 2; y = 3','x^2−3x = 2 ⇒ x^2 − 3x + 2 = 0','x^2−3x = 3 ⇒ x^2 − 3x − 3 = 0'],a:2,why:'2-ні сол жаққа өткізгенде таңба өзгереді: x² − 3x − 2 = 0.'},
+   {eq:'16x(x+1)(x+2)(x+3) = 9',opts:['x(x+3) = x^2+3x, (x+1)(x+2) = x^2+3x+2','y = x^2+3x: 16y(y+2) = 9 ⇒ 16y^2 + 16y − 9 = 0','y = 1/4; y = −9/4','x^2+3x = −9/4 ⇒ x = −1,5'],a:1,why:'16y(y+2) = 16y² + 32y. Жақшаны ашқанда 32y болуы керек, 16y емес.'},
+   {eq:'(x^2+x+1)^2 − 3x^2 − 3x − 1 = 0',opts:['−3x^2 − 3x − 1 = −3(x^2+x+1) + 2','y = x^2+x+1: y^2 − 3y + 2 = 0, y = 1; y = 2','y = 1 ⇒ x^2+x+1 = 1 ⇒ x^2+x = 0','x(x+1) = 0 ⇒ x = 0; x = 1'],a:3,why:'x(x+1) = 0 теңдеуінен x = 0 және x = −1 шығады, x = 1 емес.'}
+  ]},
+ {id:'g5',type:'order',glyph:'↕',title:'Қадамдарды ретте',desc:'Шешу тәртібін дұрыс құр.',
+  prompt:'Қадамдарды бірінен соң бірін дұрыс ретпен бас.',
+  rounds:[
+   {eq:'Жаңа айнымалы тәсілінің алгоритмі',steps:['Қайталанатын өрнекті тап','Оны y деп белгіле','Квадрат теңдеуді y бойынша шеш','y-тің әр мәні бойынша x-ті тап','Жауабын жаз']},
+   {eq:'(x^2−3x)^2 − 5(x^2−3x) + 6 = 0',steps:['x^2−3x = y деп белгілейміз','y^2 − 5y + 6 = 0 аламыз','y = 2 және y = 3','x^2−3x = 2 және x^2−3x = 3 шешеміз','Жауабы: (3 ± √17)/2; (3 ± √21)/2']}
+  ]}
+];
+
+var S=null;
+var stage=$('#stage');
+
+function show(id){
+  var v=document.querySelectorAll('.view');
+  for(var i=0;i<v.length;i++){v[i].hidden=(v[i].id!==id)}
+  window.scrollTo(0,0);
+}
+function starStr(n){var s='';for(var i=0;i<3;i++){s+=(i<n?'<span class="on">★</span>':'<i>★</i>')}return s}
+
+function home(){
+  var total=0,k;
+  for(k in best){total+=best[k]}
+  $('#totalStars').textContent=total+' / '+(GAMES.length*3);
+  $('#cards').innerHTML=GAMES.map(function(g,i){
+    var n=best[g.id]||0;
+    return '<button class="card" type="button" data-i="'+i+'"><span class="glyph">'+g.glyph+'</span><span class="ct"><b>'+g.title+'</b><span>'+g.desc+'</span></span><span class="st" aria-label="Жұлдыз: '+n+' / 3">'+starStr(n)+'</span></button>';
+  }).join('');
+  show('home');
+}
+
+function hud(){
+  $('#hudPts').textContent=S.pts+' ұпай';
+  var st=$('#hudStreak');
+  if(S.streak>=2){st.hidden=false;st.textContent='Серия ×'+S.streak}else{st.hidden=true}
+}
+function progress(){$('#bar').style.width=Math.round(S.done/S.total*100)+'%'}
+function hit(base){S.streak++;S.pts+=base+Math.min(S.streak-1,5)*2;hud()}
+function miss(){S.streak=0;S.mistakes++;hud()}
+function flash(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');setTimeout(function(){el.classList.remove('shake')},450)}
+
+function feedback(ok,why,label,onNext){
+  var fb=$('#fb');
+  fb.hidden=false;
+  fb.className='fb '+(ok===null?'':(ok?'good':'bad'));
+  var head=ok===null?'':'<div class="fbh">'+(ok?'Дұрыс!':'Қате')+'</div>';
+  fb.innerHTML=head+'<p>'+fmt(why)+'</p>'+(label?'<button class="next" id="next" type="button">'+label+' →</button>':'');
+  if(label){$('#next').onclick=onNext;$('#next').focus({preventScroll:true})}
+  try{fb.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+
+function start(i){
+  var g=GAMES[i];
+  S={gi:i,g:g,i:0,mistakes:0,pts:0,streak:0,done:0,lock:false,total:0};
+  if(g.type==='mcq'||g.type==='lines'){S.total=g.qs.length}
+  if(g.type==='match'){S.total=g.pairs.length}
+  if(g.type==='order'){S.total=g.rounds.reduce(function(a,r){return a+r.steps.length},0);S.round=0}
+  $('#hudTitle').textContent=g.title;
+  hud();progress();
+  show('play');
+  if(g.type==='match'){mInit()}else if(g.type==='order'){oInit()}else{qRender()}
+}
+
+/* multiple choice and error-hunt */
+function qRender(){
+  var g=S.g,q=g.qs[S.i];
+  S.lock=false;
+  var idx=q.opts.map(function(_,k){return k});
+  var order=g.type==='lines'?idx:shuffle(idx);
+  var letters='ABCD';
+  stage.innerHTML='<div class="qcard"><p class="ctx">'+fmt(q.ctx||g.prompt)+'</p><div class="eq">'+fmt(q.eq)+'</div></div>'+
+   '<div class="opts'+(g.type==='lines'?' lines':'')+'">'+order.map(function(k,pos){
+     return '<button class="opt" type="button" data-k="'+k+'"><span class="k">'+(g.type==='lines'?(k+1):letters[pos])+'</span><span class="t">'+fmt(q.opts[k])+'</span></button>';
+   }).join('')+'</div><div class="fb" id="fb" hidden></div>';
+}
+function qClick(e){
+  var b=e.target.closest('.opt');
+  if(!b||S.lock)return;
+  S.lock=true;
+  var q=S.g.qs[S.i],k=+b.getAttribute('data-k'),ok=(k===q.a);
+  var all=stage.querySelectorAll('.opt');
+  for(var i=0;i<all.length;i++){
+    var kk=+all[i].getAttribute('data-k');
+    if(kk===q.a){all[i].classList.add('ok')}
+    else if(all[i]===b){all[i].classList.add('no')}
+    else{all[i].classList.add('dim')}
+    all[i].disabled=true;
+  }
+  if(ok){hit(10)}else{miss();flash(b)}
+  S.done++;progress();
+  var last=(S.i===S.g.qs.length-1);
+  feedback(ok,q.why,last?'Нәтиже':'Келесі',function(){
+    if(last){finish()}else{S.i++;qRender()}
+  });
+}
+
+/* matching */
+function mInit(){
+  var g=S.g;
+  S.sel=null;
+  var L=shuffle(g.pairs),R=shuffle(g.pairs);
+  stage.innerHTML='<div class="qcard"><p class="ctx">'+g.prompt+'</p></div><div class="match"><div class="col">'+
+   L.map(function(p){return '<button class="mi" type="button" data-s="l" data-id="'+p.id+'">'+fmt(p.l)+'</button>'}).join('')+
+   '</div><div class="col">'+
+   R.map(function(p){return '<button class="mi" type="button" data-s="r" data-id="'+p.id+'">'+fmt(p.r)+'</button>'}).join('')+
+   '</div></div><div class="fb" id="fb" hidden></div>';
+}
+function mClick(e){
+  var b=e.target.closest('.mi');
+  if(!b||b.classList.contains('done')||S.lock)return;
+  if(!S.sel){S.sel=b;b.classList.add('sel');return}
+  if(S.sel===b){b.classList.remove('sel');S.sel=null;return}
+  if(S.sel.getAttribute('data-s')===b.getAttribute('data-s')){S.sel.classList.remove('sel');S.sel=b;b.classList.add('sel');return}
+  var a=S.sel,id=a.getAttribute('data-id');
+  a.classList.remove('sel');S.sel=null;
+  if(id===b.getAttribute('data-id')){
+    a.classList.add('done');b.classList.add('done');
+    hit(10);S.done++;progress();
+    var p=S.g.pairs.filter(function(x){return String(x.id)===id})[0];
+    var fin=(S.done===S.total);
+    feedback(true,p.why,fin?'Нәтиже':null,finish);
+  }else{
+    miss();flash(a);flash(b);
+  }
+}
+
+/* ordering */
+function oInit(){
+  var r=S.g.rounds[S.round];
+  S.next=0;
+  var idx=r.steps.map(function(_,k){return k}),pool=shuffle(idx),tries=0;
+  while(pool.join()===idx.join()&&tries<10){pool=shuffle(idx);tries++}
+  stage.innerHTML='<div class="qcard"><p class="ctx">'+S.g.prompt+'</p><div class="eq">'+fmt(r.eq)+'</div></div>'+
+   '<ol class="seq" id="seq"></ol><div class="pool">'+pool.map(function(k){
+     return '<button class="po" type="button" data-k="'+k+'">'+fmt(r.steps[k])+'</button>';
+   }).join('')+'</div><div class="fb" id="fb" hidden></div>';
+}
+function oClick(e){
+  var b=e.target.closest('.po');
+  if(!b||b.disabled)return;
+  var r=S.g.rounds[S.round],k=+b.getAttribute('data-k');
+  if(k===S.next){
+    b.disabled=true;
+    var li=document.createElement('li');
+    li.innerHTML='<span class="n">'+(S.next+1)+'</span><span>'+fmt(r.steps[k])+'</span>';
+    $('#seq').appendChild(li);
+    hit(5);S.done++;progress();S.next++;
+    if(S.next===r.steps.length){
+      var lastRound=(S.round===S.g.rounds.length-1);
+      feedback(true,'Бәрі дұрыс орналасты.',lastRound?'Нәтиже':'Келесі раунд',function(){
+        if(lastRound){finish()}else{S.round++;oInit()}
+      });
+    }
+  }else{
+    miss();flash(b);
+  }
+}
+
+stage.addEventListener('click',function(e){
+  if(!S)return;
+  var t=S.g.type;
+  if(t==='mcq'||t==='lines'){qClick(e)}
+  else if(t==='match'){mClick(e)}
+  else if(t==='order'){oClick(e)}
+});
+
+/* result */
+function confetti(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var box=document.createElement('div');box.className='confetti';
+  var cols=['#f2b134','#0d7a63','#2457d6','#e0533d','#7a5af8'];
+  for(var i=0;i<44;i++){
+    var s=document.createElement('span');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.background=cols[i%cols.length];
+    s.style.animationDelay=(Math.random()*0.8)+'s';
+    s.style.animationDuration=(1.8+Math.random()*1.4)+'s';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){box.remove()},4000);
+}
+function finish(){
+  var correct=Math.max(0,S.total-S.mistakes),ratio=correct/S.total;
+  var n=ratio>=0.9?3:(ratio>=0.6?2:1);
+  if(n>(best[S.g.id]||0)){best[S.g.id]=n;save(best)}
+  $('#rStars').innerHTML=starStr(n);
+  $('#rTitle').textContent=n===3?'Тамаша! Шебер екенсің':(n===2?'Жақсы нәтиже':'Бастамасы жаман емес');
+  $('#rText').textContent=n===3?'Алмастыруды дәл таптың. Келесі ойынға өте бер.':(n===2?'Қатесіз өту үшін тағы бір рет көр.':'Қайталанатын өрнекті іздеуді тағы жаттықтыр.');
+  $('#rPts').textContent=S.pts+' ұпай';
+  $('#rOk').textContent='Дұрыс: '+correct+' / '+S.total;
+  var hasNext=S.gi<GAMES.length-1;
+  $('#rBtns').innerHTML='<button class="next" type="button" data-a="again">Қайта ойнау</button>'+
+    (hasNext?'<button class="btn2" type="button" data-a="next">Келесі ойын</button>':'')+
+    '<button class="btn2" type="button" data-a="menu">Мәзір</button>';
+  show('result');
+  if(n>=2)confetti();
+}
+$('#rBtns').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||!S)return;
+  var a=b.getAttribute('data-a');
+  if(a==='again'){start(S.gi)}
+  else if(a==='next'){start(S.gi+1)}
+  else{S=null;home()}
+});
+$('#cards').addEventListener('click',function(e){
+  var b=e.target.closest('.card');if(b){start(+b.getAttribute('data-i'))}
+});
+$('#back').addEventListener('click',function(){S=null;home()});
+
+home();
+})();
+</script>
+
+</body></html>
